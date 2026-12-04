@@ -1,0 +1,37 @@
+{
+  "info": {
+    "_postman_id": "8f2ec8a0-0bb8-4c92-9a1d-6d0e1f0b2281",
+    "name": "Inventario ORM - CRUD Vue",
+    "description": "Peticiones de verificación basadas en el contrato de la guía SENA. Ejecutar en orden y reemplazar los IDs según las respuestas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000" },
+    { "key": "categoria_id", "value": "1" },
+    { "key": "producto_id", "value": "1" },
+    { "key": "entrada_id", "value": "1" }
+  ],
+  "item": [
+    { "name": "Categorías", "item": [
+      { "name": "Listar categorías", "request": { "method": "GET", "url": "{{base_url}}/categorias" } },
+      { "name": "Crear categoría", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Papelería\",\n  \"descripcion\": \"Productos de papelería\"\n}" }, "url": "{{base_url}}/categorias" } },
+      { "name": "Consultar categoría", "request": { "method": "GET", "url": "{{base_url}}/categorias/{{categoria_id}}" } },
+      { "name": "Actualizar categoría", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"descripcion\": \"Papelería y útiles\"\n}" }, "url": "{{base_url}}/categorias/{{categoria_id}}" } },
+      { "name": "Eliminar categoría (solo sin productos relacionados)", "request": { "method": "DELETE", "url": "{{base_url}}/categorias/{{categoria_id}}" } }
+    ]},
+    { "name": "Productos", "item": [
+      { "name": "Listar productos", "request": { "method": "GET", "url": "{{base_url}}/products" } },
+      { "name": "Crear producto", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Cuaderno argollado\",\n  \"descripcion\": \"100 hojas\",\n  \"precio\": 9500,\n  \"stock_min\": 5,\n  \"categoria_id\": {{categoria_id}},\n  \"disponible\": true\n}" }, "url": "{{base_url}}/products" } },
+      { "name": "Consultar producto", "request": { "method": "GET", "url": "{{base_url}}/products/{{producto_id}}" } },
+      { "name": "Actualizar producto", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"precio\": 10500,\n  \"stock_min\": 8\n}" }, "url": "{{base_url}}/products/{{producto_id}}" } },
+      { "name": "Eliminar producto (solo sin entradas relacionadas)", "request": { "method": "DELETE", "url": "{{base_url}}/products/{{producto_id}}" } }
+    ]},
+    { "name": "Entradas", "item": [
+      { "name": "Listar entradas", "request": { "method": "GET", "url": "{{base_url}}/entradas" } },
+      { "name": "Crear entrada", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"entra_producto_id\": {{producto_id}},\n  \"entra_cantidad\": 20,\n  \"entra_factura\": \"FAC-001\",\n  \"entra_stand\": \"A1\",\n  \"entra_ubicacion\": \"Bodega principal\"\n}" }, "url": "{{base_url}}/entradas" } },
+      { "name": "Consultar entrada", "request": { "method": "GET", "url": "{{base_url}}/entradas/{{entrada_id}}" } },
+      { "name": "Actualizar entrada", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"entra_cantidad\": 25,\n  \"entra_stand\": \"P2\"\n}" }, "url": "{{base_url}}/entradas/{{entrada_id}}" } },
+      { "name": "Eliminar entrada", "request": { "method": "DELETE", "url": "{{base_url}}/entradas/{{entrada_id}}" } }
+    ]}
+  ]
+}
